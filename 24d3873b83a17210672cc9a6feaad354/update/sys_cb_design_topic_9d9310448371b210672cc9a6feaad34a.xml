@@ -1,0 +1,338 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_cb_design_topic">
+    <sys_cb_design_topic action="INSERT_OR_UPDATE">
+        <compiled_topic display_value="_PRVW__70ac842dbf1946c9be7b3aaba0066d95">9593dc048371b210672cc9a6feaad397</compiled_topic>
+        <design_definition>{"type":"FlowTopic","triggers":[{"type":"Trigger","name":"b6d96a64e3d548bab6763a2ccbbb1fbe","triggerType":"request","applicability":{"type":"Applicability","mode":"script","value":"true"},"id":"b6d96a64e3d548bab6763a2ccbbb1fbe"}],"goals":[{"name":"primary","trigger_id":"b6d96a64e3d548bab6763a2ccbbb1fbe","nodes":[{"type":"StartGoal","goal_id":"primary","greeting_msg":{"type":"String","mode":"string","value":"gs.getMessageLang(\"I can help you find and update NeedIt records for a type of request.\", vaContext.getRequesterLang())"},"id":"a7b4763832664cf39c48d7b1fcd66626","name":"Start","expert_mode":false},{"type":"TerminateGoal","goal_id":"primary","confirmation_msg":{"type":"String","mode":"string","value":"gs.getMessageLang(\"Ask again when you need to update other NeedIt records.\", vaContext.getRequesterLang())"},"id":"53f485b50dd84a86bd081be9726b97ca","name":"End","expert_mode":false},{"type":"ChoiceInputPrompt","expression_mode":"simple","metadataScript":"","cardName":"","cardFields":[],"id":"6d946a9aaf66443c8ff0c850fa056e4a","name":"NeedIt Type","goal_id":"primary","applicability":{"type":"Applicability","mode":"script","value":"true"},"expert_mode":false,"variable_id":"418ccfdb0db54f4dad26ff0f22b296e5","message":{"type":"String","mode":"string","value":"gs.getMessageLang(\"Which type of NeedIt record would you like to view?\", vaContext.getRequesterLang())"},"request_feedback":false,"skippable":{"type":"Applicability","mode":"script","value":"false"},"skipreprompt":{"type":"Applicability","mode":"script","value":"false"},"nlu_entity_binding":{"type":"NLUEntityBinding","allow_text_input":false,"use_confirmation_prompt":true},"description":""},{"type":"TextOutputPrompt","value":[{"type":"String","mode":"string","value":"{{vaInputs.needit_type}}"}],"request_feedback":true,"isCollapsible":true,"id":"73cb4426f71c4f229393d76ce217e59a","name":"Confirm NeedIt Type","goal_id":"primary","applicability":{"type":"Applicability","mode":"script","value":"true"},"expert_mode":false,"secure":false},{"type":"ReferenceChoiceInputPrompt","mode":"glide_record","id":"4a59e43a45f14c2f8175a6cd8c96397a","name":"NeedIt List","goal_id":"primary","applicability":{"type":"Applicability","mode":"script","value":"true"},"expert_mode":false,"variable_id":"e69680584c3a4e608de52569de466bd4","message":{"type":"String","mode":"string","value":"gs.getMessageLang(\"Select a NeedIt record to view\", vaContext.getRequesterLang())"},"request_feedback":false,"skippable":{"type":"Applicability","mode":"script","value":"false"},"metadataScript":"","cardName":"","cardFields":[],"skipreprompt":{"type":"Applicability","mode":"script","value":"false"},"nlu_entity_binding":{"type":"NLUEntityBinding","allow_text_input":false,"use_confirmation_prompt":true},"expression_mode":"simple","no_options_found_message":{"type":"String","mode":"string","value":"gs.getMessageLang(\"You have no open NeedIt records.\", vaContext.getRequesterLang())"},"condition":{"type":"Condition","mode":"glide_query","value":"active=true^u_request_type={{vaInputs.needit_type}}^u_requested_for={{vaInputs.user}}"},"description":""}],"edges":[{"type":"Edge","source_node_id":"a7b4763832664cf39c48d7b1fcd66626","target_node_id":"6d946a9aaf66443c8ff0c850fa056e4a","id":"6b0455bf87634faa837affb7fc820a82"},{"type":"Edge","source_node_id":"6d946a9aaf66443c8ff0c850fa056e4a","target_node_id":"73cb4426f71c4f229393d76ce217e59a","id":"8b57f886c6f54ea4a36fc08ed10b8f91"},{"type":"Edge","source_node_id":"73cb4426f71c4f229393d76ce217e59a","target_node_id":"4a59e43a45f14c2f8175a6cd8c96397a","id":"3fdc668549c14f7982fdf85d945f2ed6"},{"type":"Edge","source_node_id":"4a59e43a45f14c2f8175a6cd8c96397a","target_node_id":"53f485b50dd84a86bd081be9726b97ca","id":"f5b12621fc1b42018ff61480007d5f0f"}],"id":"primary"}],"script_variables":[{"type":"String","name":"LiveAgent_application","value":{"type":"String","mode":"string"},"list":false,"id":"9e09afd7cf7743fda3ae2d7b0af539cd","formatType":"text","secure":false,"sensitive":false,"aiInput":false}],"glide_variables":[{"type":"Reference","table":"sys_user","auto_select":false,"id":"e35aafc58e5941bdb7e2804cdb8792d5","name":"user","formatType":"text","secure":false,"sensitive":false,"aiInput":false,"list":false},{"type":"Choice","choices":[{"name":"Legal","element":"legal"},{"name":"Facilities","element":"facilities"},{"name":"Human Resource","element":"human resource"}],"id":"418ccfdb0db54f4dad26ff0f22b296e5","name":"needit_type","formatType":"text","secure":false,"sensitive":false,"aiInput":false,"list":false,"label":"NeedIt Type"},{"type":"Reference","table":"x_58872_needit_needit","reference_qualifier_condition":"active=true^u_request_type={{vaInputs.needit_type}}^u_requested_for={{vaInputs.user}}","auto_select":false,"id":"e69680584c3a4e608de52569de466bd4","name":"needit_list","formatType":"text","secure":false,"sensitive":false,"aiInput":false,"list":false}],"applicability":{"type":"Applicability","mode":"script","value":"true"},"roles":[],"scope":"24d3873b83a17210672cc9a6feaad354","domain":"global","topic_type":"STANDARD","channels":[],"dialog_acts_enabled":false,"id":"401b177f83a57210672cc9a6feaad300","name":"_PRVW__70ac842dbf1946c9be7b3aaba0066d95","key_phrases":["Update NeedIt Records","View Open NeedIt Records","NeedIt Request","need something"],"nlu_provider":"","nlu_model":"","nlu_model_label":"","nlu_intent":"","nlu_intent_label":"","flexible_conversation_switching":false,"autopilot_topic":false,"design_categories":[{"name":null,"visible":false,"sysId":"8b4443bb83a17210672cc9a6feaad335"}],"triggerable_by_notification":false,"description":"Topic allows users to view their open NeedIt records","model_type":"nlu_keyword","foundational":false,"modify_confirmation_enabled":false,"context_profiles":[],"title":"Update NeedIt Records","library":false,"csTopicId":"854cdb7383e57210672cc9a6feaad38b","readOnly":false,"nluMapping":"[]"}</design_definition>
+        <design_topic_id>401b177f83a57210672cc9a6feaad300</design_topic_id>
+        <graph>{
+  "graph_api_version": "1.0.82",
+  "goals": {
+    "primary": {
+      "id": "primary",
+      "trigger": {
+        "type": "primary"
+      },
+      "name": "primary",
+      "applicability": "",
+      "description": "",
+      "nodes": {
+        "a7b4763832664cf39c48d7b1fcd66626": {
+          "id": "a7b4763832664cf39c48d7b1fcd66626",
+          "stepType": "Start",
+          "name": "Start",
+          "greetingResponse": {
+            "value": [
+              {
+                "type": "paragraph",
+                "children": [
+                  {
+                    "text": "I can help you find and update NeedIt records for a type of request."
+                  }
+                ]
+              }
+            ],
+            "mode": "simple"
+          }
+        },
+        "53f485b50dd84a86bd081be9726b97ca": {
+          "id": "53f485b50dd84a86bd081be9726b97ca",
+          "stepType": "TerminateGoal",
+          "name": "End",
+          "confirmationMessage": {
+            "value": [
+              {
+                "type": "paragraph",
+                "children": [
+                  {
+                    "text": "Ask again when you need to update other NeedIt records."
+                  }
+                ]
+              }
+            ],
+            "mode": "simple"
+          }
+        },
+        "6d946a9aaf66443c8ff0c850fa056e4a": {
+          "name": "NeedIt Type",
+          "prompt": {
+            "value": [
+              {
+                "type": "paragraph",
+                "children": [
+                  {
+                    "text": "Which type of NeedIt record would you like to view?"
+                  }
+                ]
+              }
+            ],
+            "mode": "simple"
+          },
+          "confirmMessage": {
+            "value": "",
+            "mode": "simple"
+          },
+          "acknowledgeMsg": {
+            "value": "",
+            "mode": "simple"
+          },
+          "applicability": {
+            "value": "",
+            "mode": "query"
+          },
+          "skippable": {
+            "value": "",
+            "mode": "query"
+          },
+          "skipReprompt": {
+            "value": "",
+            "mode": "query"
+          },
+          "defaultValue": {
+            "value": "",
+            "mode": "simple"
+          },
+          "variableId": "418ccfdb0db54f4dad26ff0f22b296e5",
+          "detailDescription": "",
+          "id": "6d946a9aaf66443c8ff0c850fa056e4a",
+          "stepType": "ChoicePrompt",
+          "hasCardHeader": false,
+          "cardMetadata": {
+            "mode": "card",
+            "metadataScript": "",
+            "cardTemplate": "",
+            "cardFields": {},
+            "cardDefinition": {}
+          },
+          "withNluUserInput": false,
+          "skipIfFulfilled": false
+        },
+        "73cb4426f71c4f229393d76ce217e59a": {
+          "id": "73cb4426f71c4f229393d76ce217e59a",
+          "stepType": "TextOutput",
+          "name": "Confirm NeedIt Type",
+          "secure": false,
+          "value": [
+            {
+              "value": [
+                {
+                  "type": "paragraph",
+                  "children": [
+                    {
+                      "text": ""
+                    },
+                    {
+                      "type": "datapill",
+                      "dataPill": {
+                        "value": "{{vaInputs.needit_type}}",
+                        "displayValue": "Input Variables➛NeedIt Type"
+                      },
+                      "children": [
+                        {
+                          "text": ""
+                        }
+                      ]
+                    },
+                    {
+                      "text": ""
+                    }
+                  ]
+                }
+              ],
+              "mode": "simple",
+              "_key": "79eae15c08fa465da6d2576728ffd52e"
+            }
+          ],
+          "isCollapsible": true,
+          "requestFeedback": true,
+          "applicability": {
+            "value": "",
+            "mode": "query"
+          }
+        },
+        "4a59e43a45f14c2f8175a6cd8c96397a": {
+          "name": "NeedIt List",
+          "prompt": {
+            "value": [
+              {
+                "type": "paragraph",
+                "children": [
+                  {
+                    "text": "Select a NeedIt record to view"
+                  }
+                ]
+              }
+            ],
+            "mode": "simple"
+          },
+          "confirmMessage": {
+            "value": "",
+            "mode": "simple"
+          },
+          "acknowledgeMsg": {
+            "value": "",
+            "mode": "simple"
+          },
+          "applicability": {
+            "value": "",
+            "mode": "query"
+          },
+          "skippable": {
+            "value": "",
+            "mode": "query"
+          },
+          "skipReprompt": {
+            "value": "",
+            "mode": "query"
+          },
+          "defaultValue": {
+            "value": "",
+            "mode": "simple"
+          },
+          "variableId": "e69680584c3a4e608de52569de466bd4",
+          "detailDescription": "",
+          "id": "4a59e43a45f14c2f8175a6cd8c96397a",
+          "stepType": "ReferenceChoicePrompt",
+          "mode": "glide_record",
+          "script": "",
+          "metadataScript": "",
+          "cardData": {},
+          "isMultipleSelect": false,
+          "noRecordsResponseMsg": {
+            "value": [
+              {
+                "type": "paragraph",
+                "children": [
+                  {
+                    "text": "You have no open NeedIt records."
+                  }
+                ]
+              }
+            ],
+            "mode": "simple"
+          },
+          "condition": {
+            "mode": "glide_query",
+            "value": "active=true^u_request_type={{vaInputs.needit_type}}^u_requested_for={{vaInputs.user}}"
+          },
+          "hasCardHeader": false,
+          "cardMetadata": {
+            "mode": "card",
+            "metadataScript": "",
+            "cardTemplate": "",
+            "cardFields": {},
+            "cardDefinition": {}
+          },
+          "withNluUserInput": false,
+          "skipIfFulfilled": false
+        }
+      },
+      "edges": [
+        {
+          "id": "6b0455bf87634faa837affb7fc820a82",
+          "edgeType": "Edge",
+          "source": "a7b4763832664cf39c48d7b1fcd66626",
+          "target": "6d946a9aaf66443c8ff0c850fa056e4a",
+          "sourcePort": "",
+          "targetPort": ""
+        },
+        {
+          "id": "8b57f886c6f54ea4a36fc08ed10b8f91",
+          "edgeType": "Edge",
+          "source": "6d946a9aaf66443c8ff0c850fa056e4a",
+          "target": "73cb4426f71c4f229393d76ce217e59a",
+          "sourcePort": "",
+          "targetPort": ""
+        },
+        {
+          "id": "3fdc668549c14f7982fdf85d945f2ed6",
+          "edgeType": "Edge",
+          "source": "73cb4426f71c4f229393d76ce217e59a",
+          "target": "4a59e43a45f14c2f8175a6cd8c96397a",
+          "sourcePort": "",
+          "targetPort": ""
+        },
+        {
+          "id": "f5b12621fc1b42018ff61480007d5f0f",
+          "edgeType": "Edge",
+          "source": "4a59e43a45f14c2f8175a6cd8c96397a",
+          "target": "53f485b50dd84a86bd081be9726b97ca",
+          "sourcePort": "",
+          "targetPort": ""
+        }
+      ]
+    }
+  },
+  "variables": {
+    "9e09afd7cf7743fda3ae2d7b0af539cd": {
+      "id": "9e09afd7cf7743fda3ae2d7b0af539cd",
+      "name": "LiveAgent_application",
+      "value": {
+        "mode": "simple",
+        "value": null
+      },
+      "varType": "script",
+      "category": "vaVars"
+    },
+    "e35aafc58e5941bdb7e2804cdb8792d5": {
+      "category": "vaInputs",
+      "id": "e35aafc58e5941bdb7e2804cdb8792d5",
+      "label": "User",
+      "name": "user",
+      "table": "sys_user",
+      "varType": "reference"
+    },
+    "418ccfdb0db54f4dad26ff0f22b296e5": {
+      "id": "418ccfdb0db54f4dad26ff0f22b296e5",
+      "name": "needit_type",
+      "label": "NeedIt Type",
+      "varType": "choice",
+      "choices": [
+        {
+          "label": "Legal",
+          "value": "legal"
+        },
+        {
+          "label": "Facilities",
+          "value": "facilities"
+        },
+        {
+          "label": "Human Resource",
+          "value": "human resource",
+          "checked": true,
+          "meta": {}
+        }
+      ],
+      "category": "vaInputs",
+      "nodeId": "6d946a9aaf66443c8ff0c850fa056e4a",
+      "isHidden": false
+    },
+    "e69680584c3a4e608de52569de466bd4": {
+      "id": "e69680584c3a4e608de52569de466bd4",
+      "name": "needit_list",
+      "label": "NeedIt List",
+      "varType": "reference",
+      "table": "x_58872_needit_needit",
+      "category": "vaInputs",
+      "autoSelect": false,
+      "autoSelectExpression": "",
+      "nodeId": "4a59e43a45f14c2f8175a6cd8c96397a",
+      "isHidden": false
+    }
+  }
+}</graph>
+        <name>_PRVW__70ac842dbf1946c9be7b3aaba0066d95</name>
+        <sys_class_name>sys_cb_design_topic</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-12-08 18:16:35</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_id>9d9310448371b210672cc9a6feaad34a</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>FlowTopic</sys_name>
+        <sys_package display_value="NeedIt Virtual Agent Conversations" source="x_1363273_needit_0">24d3873b83a17210672cc9a6feaad354</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="NeedIt Virtual Agent Conversations">24d3873b83a17210672cc9a6feaad354</sys_scope>
+        <sys_update_name>sys_cb_design_topic_9d9310448371b210672cc9a6feaad34a</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-12-08 18:16:35</sys_updated_on>
+        <type>FlowTopic</type>
+    </sys_cb_design_topic>
+</record_update>
